@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}</ProjectGuid>
+    <Keyword>QtVS_v302</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset> <!-- VS2022: v143, VS2019: v142 -->
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;WIN32;_WINDOWS;QT_CORE_LIB;QT_GUI_LIB;QT_WIDGETS_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\Qt\6.11.0\msvc2022_64\include;D:\Qt\6.11.0\msvc2022_64\include\QtCore;D:\Qt\6.11.0\msvc2022_64\include\QtGui;D:\Qt\6.11.0\msvc2022_64\include\QtWidgets;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalLibraryDirectories>D:\Qt\6.11.0\msvc2022_64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>Qt6Cored.lib;Qt6Guid.lib;Qt6Widgetsd.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>echo Copying Qt DLLs to output directory...
+xcopy /Y "D:\Qt\6.11.0\msvc2022_64\bin\Qt6Cored.dll" "$(OutputPath)"
+xcopy /Y "D:\Qt\6.11.0\msvc2022_64\bin\Qt6Guid.dll" "$(OutputPath)"
+xcopy /Y "D:\Qt\6.11.0\msvc2022_64\bin\Qt6Widgetsd.dll" "$(OutputPath)"
+xcopy /Y "D:\Qt\6.11.0\msvc2022_64\bin\Qt6EntryPointd.dll" "$(OutputPath)"
+xcopy /Y "D:\Qt\6.11.0\msvc2022_64\plugins\platforms\qwindowsd.dll" "$(OutputPath)\platforms\"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;WIN32;_WINDOWS;NDEBUG;QT_CORE_LIB;QT_GUI_LIB;QT_WIDGETS_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\Qt\6.11.0\msvc2022_64\include;D:\Qt\6.11.0\msvc2022_64\include\QtCore;D:\Qt\6.11.0\msvc2022_64\include\QtGui;D:\Qt\6.11.0\msvc2022_64\include\QtWidgets;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalLibraryDirectories>D:\Qt\6.11.0\msvc2022_64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>Qt6Core.lib;Qt6Gui.lib;Qt6Widgets.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>echo Copying Qt DLLs to output directory...
+xcopy /Y "D:\Qt\6.11.0\msvc2022_64\bin\Qt6Core.dll" "$(OutputPath)"
+xcopy /Y "D:\Qt\6.11.0\msvc2022_64\bin\Qt6Gui.dll" "$(OutputPath)"
+xcopy /Y "D:\Qt\6.11.0\msvc2022_64\bin\Qt6Widgets.dll" "$(OutputPath)"
+xcopy /Y "D:\Qt\6.11.0\msvc2022_64\bin\Qt6EntryPoint.dll" "$(OutputPath)"
+xcopy /Y "D:\Qt\6.11.0\msvc2022_64\plugins\platforms\qwindows.dll" "$(OutputPath)\platforms\"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="Student.cpp" />
+    <ClCompile Include="StudentManager.cpp" />
+    <ClCompile Include="MainWindow.cpp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ClInclude Include="Student.h" />
+    <ClInclude Include="StudentManager.h" />
+    <ClInclude Include="MainWindow.h" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <QtMoc Include="MainWindow.h" />
+    <QtMoc Include="StudentManager.h" />
+  </ItemGroup>
+
+  <ImportGroup Label="ExtensionSettings" />
+
+  <ImportGroup Label="QtMsBuild">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" Condition="Exists('$(QtMsBuild)\qt_defaults.props')" />
+    <Import Project="$(QtMsBuild)\qt.props" Condition="Exists('$(QtMsBuild)\qt.props')" />
+  </ImportGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+
+  <ImportGroup Label="QtMsBuild">
+    <Import Project="$(QtMsBuild)\qt.targets" Condition="Exists('$(QtMsBuild)\qt.targets')" />
+  </ImportGroup>
+</Project>
